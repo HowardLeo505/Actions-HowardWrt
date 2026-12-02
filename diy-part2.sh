@@ -17,14 +17,17 @@ git clone -b luci --depth=1 https://github.com/xiaorouji/openwrt-passwall.git ./
 cp -rf ./package/lean/passwall_package/* ./package/lean/passwall
 rm -rf ./package/lean/passwall_package
 # Openclash
-git clone -b master --depth=1 https://github.com/vernesong/OpenClash.git ./package/lean/luci-app-openclash
-mkdir -p ./package/lean/openclash
-cp -rf ./package/lean/luci-app-openclash/luci-app-openclash/* ./package/lean/openclash
-rm -rf ./package/lean/luci-app-openclash
+git clone -b master --depth=1 https://github.com/vernesong/OpenClash.git ./package/openclash
+mkdir -p ./package/luci-app-openclash
+cp -rf ./package/openclash/luci-app-openclash/* ./package/luci-app-openclash
+rm -rf ./package/openclash
 # Mosdns
 git clone -b master --depth=1 https://github.com/QiuSimons/openwrt-mos ./package/mosdns
 # Theme Argon
-git clone -b master --depth=1 https://github.com/jerrykuku/luci-app-argon-config.git ./package/lean/luci-app-argon-config
+git clone -b master https://github.com/jerrykuku/luci-theme-argon.git ./package/lean/luci-theme-argon
+cd ./package/lean/luci-theme-argon
+git checkout v3.2.0
+cd ../../../
 # Modify default IP
 sed -i 's/192.168.1.1/10.10.10.10/g' package/base-files/files/bin/config_generate
 # Modify default Hostname
