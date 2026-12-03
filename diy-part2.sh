@@ -28,6 +28,8 @@ git clone -b master https://github.com/jerrykuku/luci-theme-argon.git ./package/
 cd ./package/lean/luci-theme-argon
 git checkout v3.2.0
 cd ../../../
+# TurboACC
+curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 # Modify default IP
 sed -i 's/192.168.1.1/10.10.10.10/g' package/base-files/files/bin/config_generate
 # Modify default Hostname
